@@ -8,11 +8,11 @@
     <link rel="stylesheet" href="../modules/core.css?v=02">
 </head>
 <body>
-    <script src="../modules/core.js?v=02"></script>
     <script src="../modules/elem2.js?v=02"></script>
     <script src="../modules/elementos_html.js?v=02"></script> 
     <script src="../modules/paginacao.js?v=02"></script>
     <script src="../modules/graphics.js?v=02"></script>
+    <script src="../modules/core.js?v=02"></script>
 
     <script type="module">
 
@@ -38,6 +38,26 @@
             pagina_geral_cabecalho()
             await pagina_geral_consultar_dados()
             await pagina_geral_graficos()
+        }
+
+        async function definir_eventos(){
+            document.getElementById('pesquisa').addEventListener('keyup', async(event) => {
+                let key = event.key
+                let pesquisa = document.getElementById('pesquisa').value
+                if(key == 'Enter' || key == 'v' || pesquisa == ''){
+                    await buscar_processo()
+                }
+            })
+
+            document.getElementById('pesquisa-button').addEventListener('click', async(event) => {
+                await buscar_processo()
+            })
+
+            document.getElementById('icon-pdf').addEventListener('click', async(event) => {
+                await paginacao_carregar_todos()    
+                print()
+            })
+            
         }
 
         async function buscar_processo(){
@@ -68,21 +88,6 @@
                     ) 
                 }
             }
-        }
-
-        async function definir_eventos(){
-            document.getElementById('pesquisa').addEventListener('keyup', async(event) => {
-                let key = event.key
-                let pesquisa = document.getElementById('pesquisa').value
-                if(key == 'Enter' || key == 'v' || pesquisa == ''){
-                    await buscar_processo()
-                }
-            })
-
-            document.getElementById('pesquisa-button').addEventListener('click', async(event) => {
-                await buscar_processo()
-            })
-            
         }
 
         function pagina_geral_estrutura(){
