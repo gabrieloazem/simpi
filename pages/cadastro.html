@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SIMP</title>
+    <link rel="icon" href="../favicon.ico?v=01">
+    <link rel="stylesheet" href="../modules/core.css?v=01">
+</head>
+<body>
+    <div class="f w-100 h-100 font-arial relative">
+        <div class="absolute bg-blue w-100 h-100 camada1" style="background: url('../assets/background-login.png') center / 100% 100% no-repeat;"> </div>
+        <div class="absolute bg-26262d w-100 h-100 camada2 opacity-50"> </div>
+        <div class="absolute h-100 w-40 ml-30 camada3 df2 w-100 display-flex flex-column align-items-center justify-center">
+            <div class="f w-50 ml-1 borda-radius borda-none padding-2 bg-FFFFFF1A">
+                <div class="f mt-1 font-1 hr-2 negrito w-100 cor-white sombra-black">Setor</div>
+                <select id="setor" class="f cor-white hr-2 font-1 w-99 pl-1 borda-radius borda-3484ac bg-transparent">
+                    <option value="CLA" class = 'cor-black'>CLA</option>
+                    <option value="CA" class = 'cor-black'>CA</option>
+                    <option value="GAM" class = 'cor-black'>GAM</option>
+                    <option value="GAMC" class = 'cor-black'>GAMC</option>
+                    <option value="GAMP" class = 'cor-black'>GAMP</option>
+                    <option value="GAS" class = 'cor-black'>GAS</option>
+                    <option value="GAMJ" class = 'cor-black'>GAMJ</option>
+                    <option value="GL" class = 'cor-black'>GL</option>
+                    <option value="SUBG" class = 'cor-black'>SUBG</option>
+                    <option value="GAR" class = 'cor-black'>GAR</option>
+                    <option value="Governanca" class = 'cor-black'> Governança </option>
+                </select>
+
+                <div class="f mt-1 font-1 hr-2 negrito w-100 cor-white sombra-black"> Usuário </div>
+                <input id="user" class="f cor-white hr-2 font-1 w-99 pl-1 borda-radius borda-3484ac bg-transparent placeholder-branco" placeholder="Digite seu Usuário">
+                
+                <div class="f mt-1 font-1 hr-2 negrito w-100 cor-white sombra-black"> Senha </div>
+                <input type="password" id="password" class="f cor-white hr-2 font-1 w-99 pl-1 borda-radius borda-3484ac bg-transparent placeholder-branco" placeholder="Digite sua Senha">
+
+                <div class="f mt-1 font-1 hr-2 negrito w-100 cor-white sombra-black"> Nome </div>
+                <input id="nome" class="f cor-white hr-2 font-1 w-99 pl-1 borda-radius borda-3484ac bg-transparent placeholder-branco" placeholder="Digite seu Nome">
+
+                <div class="f mt-1 font-1 hr-2 negrito w-100 cor-white sombra-black">Cargo</div>
+                <select id="cargo" class="f cor-white hr-2 font-1 w-99 pl-1 borda-radius borda-3484ac bg-transparent">
+                    <option value="Coordenador(a)" class = 'cor-black'>Coordenador(a)</option>
+                    <option value="Assessoria CLA" class = 'cor-black'>Assessoria CLA</option>
+                    <option value="Gerente" class = 'cor-black'>Gerente</option>
+                    <option value="Analista Administrativo" class = 'cor-black'>Analista Administrativo</option>
+                    <option value="Assistente Administrativo" class = 'cor-black'>Assistente Administrativo</option>
+                    <option value="Substituto" class = 'cor-black'>Substituto</option>
+                </select>
+
+                <div class="f mt-1 font-1 hr-2 negrito w-100 cor-white sombra-black">E-mail</div>
+                <input id="email" class="f cor-white hr-2 font-1 w-99 pl-1 borda-radius borda-3484ac bg-transparent placeholder-branco" placeholder="Digite seu E-mail">
+
+                <div class="f mt-1 font-1 hr-2 negrito w-100 cor-white sombra-black">Matrícula</div>
+                <input id="matricula" class="f cor-white hr-2 font-1 w-99 pl-1 borda-radius borda-3484ac bg-transparent placeholder-branco" placeholder="Digite sua Matrícula">
+
+                <div id="cadastrar" class="f display-flex bg-3484ac cor-white mt-1 font-1 hr-2 w-100 texto-centralizado borda-radius pointer borda-3484ac">Cadastrar</div>
+                <div id="possuo-cadastro" class="f display-flex bg-white cor-3484ac mt-1 font-1 hr-2 w-100 texto-centralizado borda-radius pointer borda-3484ac">Já possuo cadastro</div>
+                
+                <div id="politica-privacidade" class="f display-flex cor-white mt-1 font-1 hr-2 w-100 texto-centralizado borda-radius pointer borda-3484ac">Política de Privacidade</div>
+            
+            </div>
+        </div>
+    </div>
+
+    <script src="../modules/core.js?v=01"></script>
+
+    <script>
+        document.getElementById('cadastrar').addEventListener('click', async() =>{
+            let data = {
+                setor: document.getElementById('setor').value,
+                user: document.getElementById('user').value,
+                password: document.getElementById('password').value,
+                nome: document.getElementById('nome').value,
+                cargo: document.getElementById('cargo').value,
+                email: document.getElementById('email').value,
+                matricula: document.getElementById('matricula').value
+            }
+
+            console.log(data)
+        })
+
+        document.getElementById('possuo-cadastro').addEventListener('click', async() =>{
+            window.location.href = `${get_url_base()}/index.html`;
+        })
+
+        document.getElementById('politica-privacidade').addEventListener('click', async() =>{
+            window.location.href = `${get_url_base()}/pages/politica-privacidade.html`;
+        })
+    </script>
+</html>

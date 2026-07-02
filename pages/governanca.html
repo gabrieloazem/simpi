@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>SIMP - Sistema de Monitoramento Processual</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <script>
+        const versao_arquivos = Date.now(); 
+
+        // Transformamos em Promise para podermos usar o 'await'
+        function carregar_recurso(caminho) {
+            return new Promise((resolve, reject) => {
+                const url = `${caminho}?v=${versao_arquivos}`;
+                
+                if (caminho.endsWith('.css')) {
+                    const link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = url;
+                    document.head.appendChild(link);
+                    resolve(); // CSS não bloqueia a lógica, então resolvemos direto
+                } 
+                else if (caminho.endsWith('.js')) {
+                    const s = document.createElement('script');
+                    s.src = url;
+                    s.async = false; // Importante para navegadores antigos
+                    
+                    // O "pulo do gato": só resolve a promessa quando o arquivo carrega 100%
+                    s.onload = () => resolve();
+                    s.onerror = () => reject(new Error(`Falha ao carregar: ${caminho}`));
+                    
+                    document.body.appendChild(s);
+                } 
+                else {
+                    // Favicon e outros
+                    const icon = document.createElement('link');
+                    icon.rel = 'icon';
+                    icon.href = url;
+                    document.head.appendChild(icon);
+                    resolve();
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+
+    <script>
+        // LISTA ORGANIZADA NA ORDEM DA ESTRUTURA ANTIGA
+        // Coloquei as dependências (Jquery e Paginacao) antes do Main
+        async function iniciar_carregamento() {
+            const meusArquivos = [
+                "favicon.ico",
+
+                "modulos/core.css",
+                "styles/main.css",
+
+                "modulos/excel.js",
+                "modulos/graphics.js", // Equivalente ao seu chart/graficos antigo
+                "modulos/elem2.js",
+                "modulos/data_hora.js",
+                "modulos/pasta.js",
+                "modulos/email2.js",
+                "modulos/utilidades.js",
+                "modulos/elementos_html.js",
+                "modulos/confirm.js",
+                "modulos/loading.js",
+                "modulos/registro.js",
+                "modulos/historico.js",
+                "modulos/enviar_arquivo.js",
+                "modulos/consultar_arquivo.js",
+                "modulos/jquery.js", 
+                "modulos/core.js",       
+                "modulos/paginacao.js",   
+                
+                "modulos/api.js",    
+                "modulos/api_google_sheets.js",    
+                "scripts/main.js" ,  
+
+                "scripts/menu.js",
+                "scripts/pagina_processo.js",
+                "scripts/parcial2.js",
+
+                "scripts/parcial4.js",
+                "scripts/pagina_gerenciamento_riscos.js",
+                "scripts/pagina_geral.js",
+                "scripts/pagina_novo_processo.js",
+            ];
+
+            for (const arquivo of meusArquivos) {
+                try {
+                    await carregar_recurso(arquivo);
+                } catch (erro) {
+                    console.error(erro);
+                }
+            }
+        }
+
+        iniciar_carregamento();
+    </script>
+
+</body>
+</html>
+

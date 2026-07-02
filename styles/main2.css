@@ -1,0 +1,396 @@
+@import url("https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap");
+
+/* 
+
+  Desktop First ( PC )
+  - 842 x 329 ( Mobile ) ( Lado )
+  - 412 x 784 ( Mobile ) ( Em Pé )
+
+*/
+
+
+/* 842 x 329 ( PC Menor )*/
+@media (max-width: 842px){
+    #menuu{
+        height: 20%;
+    }
+    
+    #conteudo{
+        height: 80%;
+    }
+    
+    #logo_conteiner{
+        width: 30%;
+    }
+    
+    .menu_card{
+        width: 7%;
+        font-size: 0.6rem;
+    }
+    
+    #graficos{
+        height: 20rem;
+        display: flex;
+        justify-content: flex-start;
+        overflow-x: auto;  
+    }
+    
+    .graphics{
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        flex-shrink: 0;    /* Os gráficos não reduzem o tamanho*/
+    }
+    
+    #cabecalho, #tempo_restante, .register{
+        font-size: 0.6rem;
+    }
+}
+
+
+/* 412 x 784 ( Celular em Pé )*/
+@media (max-width: 412px) {
+    #menuu{
+        height: 10%;
+    }
+    
+    #conteudo{
+        height: 90%;
+    }
+    
+    #filtros{
+        display: block;
+        height: initial;
+    }
+    .filtross{
+        margin: 0.2rem 0;
+        width: 100%;
+        height: 2rem;
+    }
+    
+    #card_sair, 
+    #card_geral,
+    #card_licitatorios,
+    #card_prorrogacao,
+    #card_contratacoes,
+    #card_individual,
+    #card_etapas,
+    #card_registros,
+    #card_reload,
+    #card_voltar,
+    #card_seguinte,
+    #card_itens_prorrogados
+    #card_usuario,
+    #card_usuarios,
+    #card_senhas,
+    #card_caixa,
+    
+    #card_catalogo,
+    #card_itens2,
+    #card_gerenciamento_de_riscos,
+    
+    #cabecalho,
+    .cabecalho,
+    .visao_geral_copy,
+    .copy_container,
+    .copy{
+        display: none;
+    }
+    
+    #card_usuario{
+        width: 15%;
+    }
+
+    .register{
+        display: block;
+        height: initial;
+    }
+    
+    #registros{
+        height: 50rem;
+    }
+    
+    .atributo_legenda{
+        display: block;
+        width: 20%;
+        height: 2.5rem;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        font-weight: bold;
+        align-items: center;
+    }
+    
+    .atributo_legenda2{
+        background: #F1EFEC;
+        display: block;
+        width: 18%;
+        height: 2.5rem;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        font-weight: bold;
+        align-items: center;
+        margin-top: 0.2rem;
+        font-size: 0.7rem;
+    }
+    
+    .atributo_valor{
+        width: 75%;
+        padding-left: 5%;
+        height: 2.5rem;
+        text-align: left;
+        display: flex;
+        justify-content: left;
+        align-items: center;
+        overflow: hidden; text-overflow: ellipsis;
+    }
+    
+    #icone_menu_hamburguer{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    #logo_conteiner{
+        width: 70%;
+    }
+
+    .graphics{
+        width: 100%;
+    }
+    
+    .graphics2{
+        width: 150%;
+    }
+    
+    #geral_container1, 
+    #licitatorios_container1,
+    #atrasados_linha,
+    #container_1{
+        height: initial;
+    }
+    
+    #carga_input_pesquisa,
+    #carga_select_pesquisa,
+    #filtro_select_pesquisa,
+    #conteudo_pesquisa,
+    #geral_novo_processo,
+    #conteudo16_pesquisa,
+    #conteudo16_novo_processo,
+    #grafico_etapas_type,
+    #pdf {
+        background: #F1EFEC;
+        color: black;
+        margin: 0;
+        border: none;
+        margin-left: 1%;
+        width: 47%;
+        height: 2rem;
+        margin-top: 0.2rem;
+    }
+    
+    .registros_filtros{
+        width: 97%;
+    }
+    
+    #copy_individual{
+        width: 5%;
+    }
+    
+    #individual_atualizar,
+    #individual_apagar{
+        width: 20%;
+    }
+    
+    .individual_legenda{
+        font-size: 0.8rem;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    #pesquisa_setor,
+    #cargas_lista,
+    #lista_tipo,
+    #data_alerta_anterior,
+    #alerta_pdf,
+    #alerta_geral,
+    .alerta_filtros3{
+        border: none;
+        background: #F1EFEC;
+        color: black;
+        height: 2rem;
+        width: 32%;
+        margin-left: 1%;
+        margin-right: 0;
+        margin-top: 0.5rem;
+        float: left;
+    }
+    
+    .alerta_filtros2{
+        width: 23.5%;
+        margin-left: 1%;
+    }
+    
+    .alerta_filtros3{
+        margin-top: 0;
+        margin-bottom: 1rem;   
+    }
+    
+    
+    
+}
+
+/* 360 x 674 */
+@media (max-width: 360px) {
+}
+
+/* Breakpoints */
+@media ( min-width: 360px ) and ( min-height: 674px) {
+}
+@media ( min-width: 412px ) and ( min-height: 784px) {
+}
+@media ( min-width: 640px ) and ( min-height: 280px) {
+}
+@media ( min-width: 730px ) and ( min-height: 280px) {
+}
+@media ( min-width: 842px ) and ( min-height: 329px) {
+}
+@media ( min-width: 1024px ) {
+}
+    
+body {
+ -webkit-print-color-adjust: exact !important ;
+}
+
+@media print {
+    
+    
+    
+    .graphics{
+        zoom: 80%;
+        width: 20%;
+    }
+    
+    .menu_card{
+        width: 4%;
+    }
+    
+    #cabecalho, #tempo_restante, .register{
+        font-size: 1rem;
+    }
+
+ @page {
+  margin: 0;
+ }
+
+ body {
+  zoom: 50%; /* Reduz tudo proporcionalmente */
+ }
+
+ #menuu{
+   height: 5% !important;
+ }
+
+ #conteudo{
+  height: initial !important;
+ }
+
+    #graficos{
+        display: none;
+    /*zoom: 90% !important;*/
+    }
+ 
+    #registros, #conteudo, #janela{
+        overflow-y: initial
+    }
+
+}
+
+
+#login_dados{
+    margin-left: 0%;
+    width: 100%;
+}
+@media ( min-width: 1024px ){
+    #login_dados{
+        margin-left: 30%;
+        width: 40%;
+    }
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 4px solid #ccc;
+  border-top: 4px solid blue;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#card_usuario_container_foto:hover + #usuario_nome {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#submenu_licitatorios > div:hover {
+  background-color: #3484ac; /* cor de fundo ao passar o mouse */
+  cursor: pointer;           /* muda o cursor para indicar clique */
+  color: white;            /* opcional: muda a cor do texto */
+}
+
+#submenu_prorrogacao > div:hover {
+  background-color: #3484ac; /* cor de fundo ao passar o mouse */
+  cursor: pointer;           /* muda o cursor para indicar clique */
+  color: white;            /* opcional: muda a cor do texto */
+}
+
+/* ===== Desktop First ( PC ) ===== */
+
+/* 842 x 329 */
+@media (max-width: 842px){
+    #login_titulo, #logo_prefeitura{
+        display: none;
+    }
+    #login_dados{
+        justify-content: initial;
+        overflow-y: scroll;
+    }
+}
+
+/* 730 x 280 */
+@media (max-width: 730px) {
+}
+
+/* 640 x 280 */
+@media (max-width: 640px) {
+}
+
+/* 412 x 784 */
+@media (max-width: 412px) {
+    #login_titulo, #logo_prefeitura{
+        display: block;
+    }
+    #logo_prefeitura{
+        height: 7rem;
+    }
+    #login_dados{
+        justify-content: center;
+    }
+    #card_login{
+        width: 70%;
+    }
+    #card_cadastro{
+        width: 70%;
+    }
+}
+
+/* 360 x 674 */
+@media (max-width: 360px) {
+}
