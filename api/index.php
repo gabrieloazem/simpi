@@ -441,6 +441,35 @@ try {
         }
     }
     
+
+    if($fluxo == 'auth'){
+        $id = $input['id'] ?? '';
+        
+        $sql = "
+            SELECT 
+                id 
+            FROM usuarios 
+            WHERE id = ?
+            AND sistema = 'SIMP'
+            AND permissao = 'S'
+        ";  
+
+        $parametros = [
+            $id
+        ];
+        
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$id]);
+        $dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if($dados){
+            sendResponse(true) ;
+        }
+        else{
+            sendError(401) ;
+        }
+    }
+
     if($fluxo == 'obterProcessosRIO'){
         $sql = "
             SELECT 

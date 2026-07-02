@@ -3,7 +3,6 @@ async function pagina_geral(){
     pagina_geral_cabecalho()
     await pagina_geral_consultar_dados()
     await pagina_geral_graficos()
-    
 }
 
 async function pagina_geral_consultar_dados(){
