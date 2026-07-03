@@ -1,9 +1,21 @@
 let app = {
-    user: {
-        id: '',
-        name: '',
-        sector: ''
-    }
+    data: ''
+}
+
+function get_server(){
+    let server = window.location.origin
+    return server
+}
+
+function get_url_base(){
+    let servidor = get_server()
+
+    let url_base = {
+        'http://localhost': `${servidor}/simpi`,
+        'http://subg': `${servidor}/dfd/simpi`
+    }[servidor]
+
+    return url_base
 }
 
 function inserirHTML(html, destino = 'conteudo') {
@@ -20,36 +32,52 @@ function inserirHTML(html, destino = 'conteudo') {
     }
 }
 
-function get_url_base(){
-    return window.location.origin + (window.location.hostname === 'localhost' ? '/simp' : '/dfd/simp');
-}
+async function request_api(endpoint, method = 'GET', parametros = {}) {
+    await loading_comeco();
 
-async function request_api(parametros = {}) {
-    await loading_comeco()
+    let parametros_url = get_url_params()
+    const userId = parametros_url.get('user') || 'null'
 
-    url = `${get_url_base()}/api/index.php`
+    let url = `${get_url_base()}/api/${endpoint}.php?user=${userId}`;
+    
+    const options = {
+        method: method.toUpperCase(),
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        }
+    };
+
+    if (method.toUpperCase() !== 'GET') {
+        options.body = JSON.stringify(parametros);
+    } 
+    else if (Object.keys(parametros).length > 0) {
+        const queryParams = new URLSearchParams(parametros).toString();
+        url += `&${queryParams}`;
+    }
 
     try {
-        const response = await fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-            },
-            body: JSON.stringify(parametros)
-        });
+        const response = await fetch(url, options);
+1
+        if (response.status === 401) {
+            alert("Sua sessão expirou ou você não tem permissão.");
+            throw new Error("Não autorizado");
+        }
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
         }
 
         const dados = await response.json();
-        loading_final()
+
+        loading_final();
         return dados;
     } 
     catch (erro) {
-        loading_final()
-        alert("Houve um erro, caso persista, entre em contato com o suporte pelo email coordenadoriadeaquisicoes2025@gmail.com");
+        loading_final();
+        if (erro.message !== "Não autorizado") {
+            alert("Houve um erro, caso persista, entre em contato com o suporte.");
+        }
         throw erro;
     }
 }
@@ -88,22 +116,6 @@ function get_url_params(){
     const urlParams = new URLSearchParams(queryString);
     return urlParams
 }
-async function auth() {
-    let parametros_url = get_url_params();
-    const userId = parametros_url.get('user');
-
-    let resultado = await request_api({ 
-        fluxo: 'auth',
-        id: userId
-    });
-
-    if (resultado.error) {
-        window.location.href = `${get_url_base()}`;
-        throw new Error("Usuário não autenticado"); 
-    }
-    
-    return true;
-}
 
 async function criar_pagina_base(){
     inserirHTML(`
@@ -117,7 +129,7 @@ async function criar_pagina_base(){
 
             <div class = 'f bg-13335a w-100 h-5 df-c-c font-arial font-09'> 
                 <div id = 'user-icon' class="f w-15 hr-2 ml-5 bg-black"> </div>
-                <div id = "user-name" class="f w-75 h-100 cor-white d-flex jc-center flex-direction-column negrito">  </div>
+                <div id = "user-name" class="f w-75 h-100 cor-white d-flex jc-center flex-direction-column negrito"> ${app.data.user.nome} </div>
             </div>
         </div>
 
@@ -157,6 +169,8 @@ async function get_user_data(){
 }
 
 function create_menu(pagina_selecionada = ''){
+    console.log(app)
+
     let paginas = []
     paginas.push({ 'nome': 'Geral', icone: 'icon-home.svg', page: 'home' })
     paginas.push({ 'nome': 'Sair', icone: '', page: 'contratacoes-diretas' })
@@ -185,7 +199,7 @@ function create_menu(pagina_selecionada = ''){
         document.getElementById(`${id_page}`).addEventListener('click', async() => {
             let url = ''
             if(nome != 'Sair'){
-                url = `${get_url_base()}/pages/${page}.html?user=${app.user.id}`
+                url = `${get_url_base()}/pages/${page}.html?user=${app.data.user.id}`
             }
             else{
                 url = `${get_url_base()}`
@@ -253,17 +267,6 @@ function texto_maiusculo(dado){
     }
 }
 
-// Retirar Eventualmente, Tipo => Sistema
-function sistema_tipo(tipo){
-    return {
-        "S": "Licitatório",
-        '2': "Dispensa",
-        "3": "Inexigibilidade",
-        "N": "Prorrogação",
-        "E": "Emergencial",
-        "ADESÃO": 'ADESÃO'
-    }[tipo]
-}
 
 function converter_data_database_para_normal(data) {
     // 1. Verifica se é nulo, undefined ou se após remover espaços a string é vazia

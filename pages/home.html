@@ -8,19 +8,17 @@
     <link rel="stylesheet" href="../modules/core.css?v=02">
 </head>
 <body>
-    <script src="../modules/elem2.js?v=02"></script>
-    <script src="../modules/elementos_html.js?v=02"></script> 
-    <script src="../modules/paginacao.js?v=02"></script>
-    <script src="../modules/graphics.js?v=02"></script>
     <script src="../modules/core.js?v=02"></script>
 
     <script type="module">
 
         async function iniciar(){
-            await auth();
+            let result = await request_api('page-home');
+            app.data = result.data
             criar_pagina_base();
-            await get_user_data();
             create_menu('Geral');
+
+            /*
             criar_pesquisa()
             criar_icone_excel()
             criar_icone_pdf()
@@ -28,8 +26,9 @@
             criar_total_resultados()
 
             await definir_eventos()
+            */
 
-            await pagina_geral()
+            // await pagina_geral()
             // await pagina_geral_estrutura()
         }
 

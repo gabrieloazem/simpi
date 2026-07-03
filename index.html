@@ -36,22 +36,19 @@
     <script>
         async function logar(){
             let parametros = {
-                fluxo: 'logar',
                 user: document.getElementById('user').value,
                 password: document.getElementById('password').value
             }
 
-            let resultado = await request_api(parametros)
+            let resultado = await request_api('auth', 'GET', parametros)
+
             if(resultado.error){
                 alert('Acesso não permitido !')
             }
             else{
                 let r = resultado.data[0]
                 let id = r.id
-                let setor = r.setor
-                if(['CLA','CA','GAMC','GAM','GAMP','GAMJ','GAS'].includes(setor)){
-                    window.location.href = `${get_url_base()}/pages/home.html?user=${id}`;
-                }
+                window.location.href = `${get_url_base()}/pages/home.html?user=${id}`;
             }
         }
 

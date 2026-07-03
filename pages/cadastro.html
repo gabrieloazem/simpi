@@ -76,7 +76,13 @@
                 matricula: document.getElementById('matricula').value
             }
 
-            console.log(data)
+            let resultado = await request_api('cadastro', 'GET', data)
+            if(resultado.error){
+                alert('Usuário indisponível !')
+            }
+            else{
+                alert('Solicitação enviada com sucesso !')
+            }
         })
 
         document.getElementById('possuo-cadastro').addEventListener('click', async() =>{
