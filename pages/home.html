@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> SIMP</title>
-    <link rel="icon" href="../favicon.ico?v=02">
-    <link rel="stylesheet" href="../modules/core.css?v=02">
+    <link rel="icon" href="../favicon.ico?v=03">
+    <link rel="stylesheet" href="../modules/core.css?v=03">
 </head>
 <body>
-    <script src="../modules/core.js?v=02"></script>
+    <script src="../modules/core.js?v=03"></script>
 
     <script type="module">
 
@@ -17,26 +17,18 @@
             app.data = result.data
             criar_pagina_base();
             create_menu('Geral');
+            criar_pesquisa()
+
+            await definir_eventos()
 
             /*
-            criar_pesquisa()
             criar_icone_excel()
             criar_icone_pdf()
             criar_card_graficos()
             criar_total_resultados()
-
-            await definir_eventos()
-            */
-
             // await pagina_geral()
             // await pagina_geral_estrutura()
-        }
-
-        async function pagina_geral(){
-            await pagina_geral_estrutura()
-            pagina_geral_cabecalho()
-            await pagina_geral_consultar_dados()
-            await pagina_geral_graficos()
+            */
         }
 
         async function definir_eventos(){
@@ -50,18 +42,27 @@
 
             document.getElementById('pesquisa-button').addEventListener('click', async(event) => {
                 await buscar_processo()
-            })
+            })          
+        }
 
-            document.getElementById('icon-pdf').addEventListener('click', async(event) => {
-                await paginacao_carregar_todos()    
-                print()
-            })
-            
+        function inserir_processo(){
+            for(let c1 = 0; c1 < app.data.registros.length; c1++){
+                let processo = app.data.registros[c1]
+                console.log(processo)
+            }
         }
 
         async function buscar_processo(){
             let elemento = texto_maiusculo(document.getElementById('pesquisa').value)
             let pesquisa = elemento
+            
+            console.log(elemento)
+
+            let resultado = await request_api('processos')
+            app.data.processos = resultado.data
+            console.log(resultado)
+
+            /*
             if(elemento == '-'){
                 paginacao_filtro_5('') 
             }
@@ -87,6 +88,15 @@
                     ) 
                 }
             }
+            */
+        }
+
+        /*
+        async function pagina_geral(){
+            await pagina_geral_estrutura()
+            pagina_geral_cabecalho()
+            await pagina_geral_consultar_dados()
+            await pagina_geral_graficos()
         }
 
         function pagina_geral_estrutura(){
@@ -902,6 +912,7 @@
         }
 
         const gerenciasX = ['GAM', 'GAMC', 'GAMJ', 'GAMP', 'GAS']
+        */
 
         await iniciar();
     </script>

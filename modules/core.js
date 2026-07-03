@@ -58,20 +58,18 @@ async function request_api(endpoint, method = 'GET', parametros = {}) {
 
     try {
         const response = await fetch(url, options);
-1
-        if (response.status === 401) {
-            alert("Sua sessão expirou ou você não tem permissão.");
-            throw new Error("Não autorizado");
-        }
-
+        
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
         }
 
-        const dados = await response.json();
+        const resultado = await response.json();
+        if(resultado.error == 401){
+            window.location.href = `${get_url_base()}`
+        }
 
         loading_final();
-        return dados;
+        return resultado;
     } 
     catch (erro) {
         loading_final();
@@ -151,26 +149,7 @@ function setBackgroundImage(id, url) {
     }
 }
 
-async function get_user_data(){
-    let parametros_url = get_url_params()
-    const userId = parametros_url.get('user');
-
-    let resultado = await request_api({ 
-        fluxo: 'usuario', 
-        id: userId
-    })
-
-    let r = resultado.data[0]
-    document.getElementById('user-name').innerHTML = r.login
-
-    app.user.id = r.id
-    app.user.name = r.login
-    app.user.sector = r.setor 
-}
-
 function create_menu(pagina_selecionada = ''){
-    console.log(app)
-
     let paginas = []
     paginas.push({ 'nome': 'Geral', icone: 'icon-home.svg', page: 'home' })
     paginas.push({ 'nome': 'Sair', icone: '', page: 'contratacoes-diretas' })
@@ -211,6 +190,30 @@ function create_menu(pagina_selecionada = ''){
     }
 }
 
+function criar_pesquisa(){
+    inserirHTML(`
+        <div class = 'f w-15 pl-1 mr-1 h-40 borda-radius-15 bg-e3e3e3'>  
+            <input id = 'pesquisa' class = 'f w-84 pl-1 h-100 borda-none borda-radius outline-none bg-transparent' placeholder = 'Pesquise um processo'>
+            <div id = 'pesquisa-button' class = 'f bg-cbcbcb w-15 h-100 pointer'> 
+                <div id='icon-search' class = 'f w-100 h-100'> </div>
+            </div>
+        </div>
+    `, 'submenu')
+    
+    setBackgroundImage('icon-search', `${get_url_base()}/assets/icon-search.png`)
+}
+
+function texto_maiusculo(dado){
+    if(['', null, undefined, 'null'].includes(dado)){
+        return '-'
+    }
+    else {
+        return String(dado).toUpperCase()
+    }
+}
+
+
+/*
 function criar_icone_pdf(){
     inserirHTML(`
         <div class = 'f w-4 mr-1 h-50 bg-e3e3e3 borda-radius pointer df-c-c'> 
@@ -231,19 +234,6 @@ function criar_icone_excel(){
     setBackgroundImage('icon-excel', `${get_url_base()}/assets/icon-excel.png`)
 }
 
-function criar_pesquisa(){
-    inserirHTML(`
-        <div class = 'f w-15 pl-1 mr-1 h-40 borda-radius-15 bg-e3e3e3'>  
-            <input id = 'pesquisa' class = 'f w-84 pl-1 h-100 borda-none borda-radius outline-none bg-transparent' placeholder = 'Pesquise um processo'>
-            <div id = 'pesquisa-button' class = 'f bg-cbcbcb w-15 h-100 pointer'> 
-                <div id='icon-search' class = 'f w-100 h-100'> </div>
-            </div>
-        </div>
-    `, 'submenu')
-    
-    setBackgroundImage('icon-search', `${get_url_base()}/assets/icon-search.png`)
-}
-
 function criar_card_graficos(){
     inserirHTML(`
         <div id = 'graficos' class = 'f df-c-c w-100 hr-20 mt-1'> </div>
@@ -257,16 +247,6 @@ function criar_total_resultados(){
 }
 
 // ================================================================================================================================
-
-function texto_maiusculo(dado){
-    if(['', null, undefined, 'null'].includes(dado)){
-        return '-'
-    }
-    else {
-        return String(dado).toUpperCase()
-    }
-}
-
 
 function converter_data_database_para_normal(data) {
     // 1. Verifica se é nulo, undefined ou se após remover espaços a string é vazia
@@ -308,3 +288,4 @@ function valor_real(valor) {
     // Retorna o valor formatado com vírgula para separar os centavos
     return `${parteInteira},${partes[1]}`;
 }
+*/
